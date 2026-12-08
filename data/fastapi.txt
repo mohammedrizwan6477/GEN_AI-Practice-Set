@@ -1,0 +1,42 @@
+FastAPI is a modern, high-performance Python web framework designed for building APIs quickly using standard Python type hints. Built on top of Starlette for web routing and Pydantic for data handling, it delivers speeds on par with NodeJS and Go while reducing developer errors.
+
+Core Features
+
+• Automatic Validation. It uses standard Python type annotations and Pydantic models to automatically validate, convert, and serialize incoming and outgoing data.
+• Interactive Documentation. Every API automatically generates interactive testing interfaces via Swagger UI at /docs and ReDoc at /redoc.
+• Asynchronous Support. Native async and await capabilities allow applications to handle high volumes of concurrent network requests efficiently.
+• Dependency Injection. A built-in system makes it easy to share database connections, authentication logic, and security checks across different routes.
+• Security Tools. Native support for OAuth2, JWT tokens, and API keys simplifies user authentication and authorization.
+
+Quick Start Example
+
+You can install the framework with its standard tools using pip or uv.
+1. Install the package:
+bash
+pip install "fastapi[standard]"
+Use code with caution.
+2. Create a file named main.py:
+python
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+@app.get("/")
+async def read_root():
+    return {"message": "Hello World"}
+
+@app.post("/items/")
+async def create_item(item: Item):
+    return {"received": item.name, "price": item.price}
+Use code with caution.
+3. Run the development server:
+bash
+fastapi dev main.py
+Use code with caution.
+Once running, visit http://127.0.0 in your browser to test your endpoints directly from the generated documentation.
+Are you looking to build a specific project (like a database-backed REST API), compare FastAPI with frameworks like Flask or Django, or set up authentication? Let me know what you're aiming for, and I can give you targeted code examples or setup steps.
