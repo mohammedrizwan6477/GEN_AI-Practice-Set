@@ -9,3 +9,5 @@ langchain_community
 langgraph
 pypdf
 wikipedia
+langchain-nvidia-ai-endpoints
+langchain-chroma
